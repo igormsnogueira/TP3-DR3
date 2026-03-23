@@ -1,33 +1,60 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { MaterialIcons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const styles = StyleSheet.create({
+  headerContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  headerText: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#0f172a",
+  },
+});
+
+const HeaderTitle = () => (
+  <View style={styles.headerContainer}>
+    <MaterialIcons name="movie" size={28} color="#2563eb" />
+    <Text style={styles.headerText}>InfnetMovies</Text>
+  </View>
+);
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerShown: true,
+        headerTitleAlign: "left",
+        headerTitle: () => <HeaderTitle />,
+        headerStyle: {
+          backgroundColor: "#f8fafc",
+          borderBottomWidth: 1,
+          borderBottomColor: "#e2e8f0",
+        },
+        headerTintColor: "#2563eb",
+        tabBarActiveTintColor: "#2563eb",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Explorar",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="search" size={24} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="favorites"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Favoritos",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="favorite" size={24} color={color} />
+          ),
         }}
       />
     </Tabs>
